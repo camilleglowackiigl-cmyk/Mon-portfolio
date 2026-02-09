@@ -1,0 +1,132 @@
+
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio - Glowacki Camille</title>
+    <link rel="stylesheet" href="css2/style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <header>
+        <h1>Glowacki Camille</h1>
+        <p>Designer Graphique & Multimédia</p>
+    </header>
+
+    <nav>
+        <a href="#about">À propos</a>
+        <a href="#projects">Projets</a>
+        <a href="#skills">Compétences</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Bienvenue sur mon Portfolio</h1>
+            <p>Découvrez mes créations en design graphique et multimédia.</p>
+            <a href="#projects" class="cta-button">Voir mes Projets</a>
+        </div>
+    </section>
+
+    <main>
+        <div class="container">
+            <section id="about" class="section">
+                <h2>À propos</h2>
+                <p>Je m'appelle Camille Glowacki et je suis étudiant en design graphique,
+                    passionné par la création visuelle et l'innovation :) </p>
+                <img id="profile-img" src="css2/Images/photo de profil.png" alt="Photo de profil" style="width:140px; height:150px; border-radius:60%;">
+
+
+
+            </section>
+
+            <section id="projects" class="section">
+                <h2>Projets</h2>
+                <div class="projects-grid">
+                    <div class="project">
+                        <h3>Projet 1: Logos Spiderman</h3>
+                        <p>Dans le cadre de ma pratique sur Illustrator, j'ai réalisé une série de logos autour de l'univers
+                            de Spiderman. Passionné par ce super-héros emblématique, j'ai voulu explorer différentes
+                            interprétations graphiques de son identité visuelle. Chaque logo est une réinterprétation
+                            personnelle, jouant avec les couleurs et les symboles.</p>
+                        <img src="css2/Images/n.png" alt="Logos Spiderman" class="project-image">
+                    </div>
+                    <div class="project">
+                        <h3>Projet 2: Page de couverture </h3>
+                        <p>Création d'une page de couverture " le corbeau et le renard " pour un projet , utilisant
+                            Illustrator.</p>
+                        <img src="css2/Images/couv.png" alt="Page de couverture" class="project-image">
+                    </div>
+                    <div class="project">
+                        <h3>Projet 3: Design de Flyer</h3>
+                        <p>Conception d'un flyer pour une campagne marketing, intégrant des éléments graphiques originaux et
+                            une mise en page équilibrée. Utilisation d'InDesign pour un rendu professionnel.</p>
+                        <img src="css2/Images/o.png" alt="Design de Flyer" class="project-image">
+                    </div>
+                </div>
+            </section>
+
+            <section id="skills" class="section">
+                <h2>Compétences</h2>
+                <ul>
+                    <li>Maîtrise des logiciels Adobe : Photoshop, Illustrator, InDesign</li>
+                    <li>Utilisation de machines : 3D, Découpe laser, Grand traceur</li>
+                    <li>Langues : Français, Polonais, Anglais</li>
+                </ul>
+            </section>
+
+            <section id="contact" class="section">
+                <h2>Contact</h2>
+                <p>Email: camille2004glowacki@icloud.com</p>
+                <p>Téléphone: 0757633220</p>
+                <a href="https://www.linkedin.com/in/camille-glowacki-08082004fcu" target="_blank">LinkedIn</a>
+
+
+            </section>
+        </div>
+    </main>
+
+    <!-- Modal for images -->
+    <div id="imageModal" class="modal">
+        <span class="close">&times;</span>
+        <img class="modal-content" id="modalImage">
+        <div id="caption"></div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Glowacki Camille. Tous droits réservés.</p>
+    </footer>
+
+    <script>
+        // Modal functionality for project images
+        var modal = document.getElementById("imageModal");
+        var modalImg = document.getElementById("modalImage");
+        var captionText = document.getElementById("caption");
+        var images = document.querySelectorAll(".project-image");
+
+        images.forEach(function(img) {
+            img.onclick = function(){
+                modal.style.display = "block";
+                modalImg.src = this.src;
+                captionText.innerHTML = this.alt;
+            }
+        });
+
+        var span = document.getElementsByClassName("close")[0];
+        span.onclick = function() {
+            modal.style.display = "none";
+        }
+
+        // Profile image interactivity
+        var profileImg = document.getElementById("profile-img");
+        profileImg.onclick = function() {
+            modal.style.display = "block";
+            modalImg.src = this.src;
+            captionText.innerHTML = this.alt;
+        }
+    </script>
+</body>
+
+</html>
